@@ -1,0 +1,32 @@
+﻿@inject NavigationManager NavigationManager
+
+<div class="sidebar">
+    <h1>Dashboard</h1>
+
+    <ul>
+        <li class="@GetActiveClass("/tickets")" @onclick='@( () => NavigateTo("/tickets") )'>
+            <i class="bi bi-ticket-detailed icon"></i>
+            <span>Tickets</span>
+        </li>
+        <li class="@GetActiveClass("/reports")" @onclick='@( () => NavigateTo("/reports") )'>
+            <i class="bi bi-bar-chart-line icon"></i>
+            <span>Reports</span>
+        </li>
+        <li class="@GetActiveClass("/settings")" @onclick='@( () => NavigateTo("/settings") )'>
+            <i class="bi bi-gear icon"></i>
+            <span>Settings</span>
+        </li>
+    </ul>
+</div>
+
+@code {
+    private string GetActiveClass(string route)
+    {
+        return NavigationManager.Uri.Contains(route) ? "active" : "";
+    }
+
+    private void NavigateTo(string route)
+    {
+        NavigationManager.NavigateTo(route);
+    }
+}

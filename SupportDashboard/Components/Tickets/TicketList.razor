@@ -1,0 +1,103 @@
+<div class="ticket-grid">
+    <div class="ticket-card">
+        <div class="filter-bar">
+            <select>
+                <option>All statuses</option>
+                <option>Open</option>
+                <option>In progress</option>
+                <option>Closed</option>
+            </select>
+            <input type="text" placeholder="🔍 Search..." @bind="_searchText" />
+            @code {
+                private string _searchText = "";
+
+                // Asumiendo que tienes una lista de tickets y una propiedad para filtrar
+                private List<Ticket> Tickets = new();
+                private Ticket? selectedTicket;
+                private string selectedStatus = "";
+
+                // Propiedad para filtrar los tickets según el texto de búsqueda
+                private IEnumerable<Ticket> FilteredTickets =>
+                    string.IsNullOrWhiteSpace(_searchText)
+                        ? Tickets
+                        : Tickets.Where(t => t.Title.Contains(_searchText, StringComparison.OrdinalIgnoreCase));
+
+                private void SelectTicket(Ticket ticket)
+                {
+                    selectedTicket = ticket;
+                    selectedStatus = ticket.Status;
+                }
+
+                private void ActualizarEstado()
+                {
+                    if (selectedTicket != null && !string.IsNullOrEmpty(selectedStatus))
+                    {
+                        selectedTicket.Status = selectedStatus;
+                    }
+                }
+
+                // Clase de ejemplo para Ticket
+                public class Ticket
+                {
+                    public string Title { get; set; } = "";
+                    public string Status { get; set; } = "";
+                    public string Description { get; set; } = "";
+                    public DateTime CreatedAt { get; set; }
+                }
+            }
+        </div>
+
+        <table class="ticket-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in FilteredTickets)
+                {
+                    <tr @onclick="() => SelectTicket(ticket)">
+                        <td>@ticket.Title</td>
+                        <td>
+                            <span class="chip @(ticket.Status switch {
+                                "Abierto" => "abierto",
+                                "En progreso" => "progreso",
+                                "Cerrado" => "cerrado",
+                                _ => ""
+                            })">
+                                @ticket.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (selectedTicket is not null)
+    {
+        <div class="ticket-card ticket-detail">
+            <h3>@selectedTicket.Title</h3>
+            <span class="chip @(selectedTicket.Status switch {
+                "Abierto" => "abierto",
+                "En progreso" => "progreso",
+                "Cerrado" => "cerrado",
+                _ => ""
+            })">@selectedTicket.Status</span>
+
+            <p>@selectedTicket.Description</p>
+            <small>Created @selectedTicket.CreatedAt.ToString("yyyy-MM-dd HH:mm")</small>
+
+            <div class="estado-container">
+                <select @bind="selectedStatus" class="estado-select">
+                    <option value="">Cambiar estado</option>
+                    <option value="Abierto">Abierto</option>
+                    <option value="En progreso">En progreso</option>
+                    <option value="Cerrado">Cerrado</option>
+                </select>
+                <button class="btn-actualizar" @onclick="ActualizarEstado">Actualizar</button>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,25 @@
+@page "/tickets"
+@layout SupportDashboard.Components.Layout.MainLayout
+
+@using SupportDashboard.Components.Tickets
+
+<div class="tickets-page">
+    <div class="tickets-header">
+        <h2>Tickets</h2>
+        <div class="tickets-controls">
+            <select class="status-filter">
+                <option value="All">All statuses</option>
+                <option value="Open">Open</option>
+                <option value="InProgress">In progress</option>
+                <option value="Closed">Closed</option>
+            </select>
+            <input type="text" class="search-input" placeholder="🔍 Search..." />
+        </div>
+    </div>
+
+    <div class="tickets-content">
+        <div class="ticket-list">
+            <TicketList />
+        </div>
+    </div>
+</div>

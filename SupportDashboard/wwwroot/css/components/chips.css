@@ -1,0 +1,23 @@
+﻿.chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+    .chip.abierto {
+        background-color: var(--primary-light);
+        color: var(--primary);
+    }
+
+    .chip.progreso {
+        background-color: var(--warning-bg);
+        color: var(--warning-text);
+    }
+
+    .chip.cerrado {
+        background-color: var(--success-bg);
+        color: var(--success-text);
+    }

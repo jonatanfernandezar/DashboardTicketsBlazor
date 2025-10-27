@@ -1,0 +1,41 @@
+﻿.ticket-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .ticket-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ticket-card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 1.25rem;
+}
+
+.ticket-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .ticket-table th {
+        text-align: left;
+        font-size: 0.85rem;
+        color: #666;
+        padding-bottom: 0.5rem;
+    }
+
+    .ticket-table td {
+        padding: 0.6rem 0;
+        border-bottom: 1px solid #eee;
+        font-size: 0.95rem;
+    }
+
+    .ticket-table tr:hover {
+        background-color: #f3f4f6;
+        cursor: pointer;
+    }
